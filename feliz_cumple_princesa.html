@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Feliz cumpleaños — Para mi princesa</title>
+<style>
+  :root{
+    --bg:#0f0b10;
+    --panel:#ffffff;
+    --accent:#b77b9c;
+    --muted:rgba(255,255,255,0.85);
+    --glass:rgba(255,255,255,0.06);
+    --radius:18px;
+    --maxw:900px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#0b0810 0%, #251626 60%);color:var(--muted);-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:22px auto;padding:18px;}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+  }
+  header{display:flex;gap:12px;align-items:center;}
+  .avatar{
+    width:74px;height:74px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#8ea4c1);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:white;flex:0 0 74px;
+    box-shadow: 0 6px 18px rgba(183,123,156,0.18);
+  }
+  h1{margin:0;font-size:20px;color:white;}
+  p.subtitle{margin:4px 0 12px 0;color:rgba(255,255,255,0.8);font-size:14px}
+  .hero{
+    margin-top:14px;border-radius:14px; overflow:hidden; position:relative;
+  }
+  .hero .cover{
+    width:100%;height:220px;background:linear-gradient(180deg, rgba(183,123,156,0.12), rgba(142,164,193,0.06));display:flex;align-items:center;justify-content:center;
+    color:white;font-size:16px;padding:14px;text-align:center;
+  }
+  .controls{display:flex;gap:10px;align-items:center;margin-top:12px;}
+  .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:12px;color:var(--muted);font-weight:600;font-size:14px;}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),#8ea4c1);color:white;border:none;box-shadow:0 6px 20px rgba(142,164,193,0.12);}
+  .messages{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .msg{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border-left:4px solid rgba(183,123,156,0.12);font-size:15px;color:var(--muted);}
+  .msg strong{display:block;color:white;margin-bottom:6px;font-size:13px}
+  .gallery{display:flex;gap:8px;margin-top:12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;}
+  .photo{min-width:120px;height:160px;border-radius:12px;flex:0 0 120px;background:#111;background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(0,0,0,0.5);position:relative;}
+  .video-thumb{min-width:200px;height:160px;border-radius:12px;flex:0 0 200px;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;}
+  footer{margin-top:16px;color:rgba(255,255,255,0.6);font-size:13px;text-align:center;}
+  /* small screen tweaks */
+  @media (max-width:520px){
+    .hero .cover{height:180px;font-size:15px;padding:12px}
+    .avatar{width:64px;height:64px;border-radius:12px;font-size:22px}
+  }
+  /* subtle floating hearts */
+  .heart{position:fixed;right:14px;bottom:14px;z-index:9;pointer-events:none;opacity:0.9}
+  .small{font-size:12px;color:rgba(255,255,255,0.7)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <header>
+      <div class="avatar">💖</div>
+      <div>
+        <h1>Mi vida — Feliz cumpleaños a la princesa más hermosa del mundo entero</h1>
+        <p class="subtitle">Una página hecha con todo mi cariño. </p>
+      </div>
+    </header>
+
+    <div class="hero" aria-hidden="false">
+      <div class="cover" id="cover">
+        <div>
+          <div style="font-size:18px;font-weight:700;margin-bottom:6px">Hoy celebramos el dia que nacio el amor de mi vida y mi luz en esta vida ✨</div>
+          <div style="opacity:0.9;font-size:14px;max-width:420px;margin:0 auto">
+            Estas palabras, fotos y sonidos son para ustedc. Pulse reproducir y recorra los mensajes cuando guste.
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-top:12px">
+        <button class="btn primary" id="playBtn">Reproducir música</button>
+        <button class="btn" id="pauseBtn">Pausar</button>
+        <button class="btn" id="muteBtn">Silenciar</button>
+        <div style="flex:1;text-align:right" class="small">Se que ama estas canciones mi vida </div>
+      </div>
+
+      <!-- audio: replace 'yo_contigo_tu_conmigo.mp3' with your audio file name or streaming URL.
+           IMPORTANT: por derechos de autor, no incluimos la canción real en el archivo; añade el mp3
+           en la misma carpeta que este HTML y nómbralo: yo_contigo_tu_conmigo.mp3 -->
+      <audio id="bgAudio" preload="none">
+        <source src="yo_contigo_tu_conmigo.mp3" type="audio/mpeg">
+      </audio>
+
+      <section class="messages" id="messages">
+        <div class="msg">
+          <strong>💗💗💗</strong>
+          Desde el primer momento supe que era mi lugar favorito. Hoy celebro que existe y que puedo llamarla mía.💗💗💗
+        </div>
+        <div class="msg">
+          <strong>💗💗💗</strong>
+          <strong></strong>
+          Cada kilómetro entre nosotros se convierte en un recuerdo bonito cuando pienso en su risa, en su voz, en su forma de mirar💗💗💗
+        </div>
+        <div class="msg">
+          <strong>💗💗💗</strong>
+          Gracias por enseñarme que amar también es paciencia, ternura y complicidad. Le guardo en lo más bonito de mi vida💗💗💗
+        </div>
+        <div class="msg" id="msg4">
+          <strong>💗💗💗</strong>
+          Mi vida enserio me a echo el hombre mas feliz del mundo desde que llego a mi vida no sabe cuanto eh soñado con tenerla conmigo de las mil y un cosas que anelo hacer con usted perdon si no soy o no era lo suficientemente romantico como usted desea pero creame que venir de una vida llena de frialdad y cruedad y a dios le doy gracias por demostrarme con usted una explocion continua de amor con usted es de lo mas bello del mundo💗💗💗
+        </div>
+      </section>
+
+      <div style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.85)">Galería</div>
+      <div class="gallery" id="gallery">
+        <!-- Replace the background-image URLs with your actual photo filenames: photo1.jpg, photo2.jpg -->
+        <div class="photo" id="photo1" style="background-image:url('photo1.jpg');" title="Foto 1"></div>
+        <div class="photo" id="photo2" style="background-image:url('photo2.jpg');" title="Foto 2"></div>
+        <!-- Video placeholders: add video files (mp4/webm) with the names video1.mp4, video2.mp4 -->
+        <div class="video-thumb" id="video1" data-src="video1.mp4">▶ Ver video 1</div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" id="openGallery">Abrir galería</button>
+      
+      </div>
+
+    </div>
+
+    <footer>
+      Hecho con ❤️ 
+    </footer>
+  </div>
+</div>
+
+<div class="heart">💘</div>
+
+<!-- Lightbox / video overlay -->
+<div id="overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:40;align-items:center;justify-content:center;padding:14px;">
+  <div style="max-width:940px;width:100%;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.6);">
+    <video id="player" controls style="width:100%;height:auto;background:#000"></video>
+    <div style="padding:10px;text-align:right;">
+      <button class="btn" id="closeOverlay">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const audio = document.getElementById('bgAudio');
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const muteBtn = document.getElementById('muteBtn');
+  const overlay = document.getElementById('overlay');
+  const player = document.getElementById('player');
+  const videoThumb = document.getElementById('video1');
+  const closeOverlay = document.getElementById('closeOverlay');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  playBtn.addEventListener('click', async () => {
+    try {
+      await audio.play();
+    } catch(e){
+      console.log('Autoplay bloqueo - usuario debe tocar para reproducir.', e);
+    }
+  });
+  pauseBtn.addEventListener('click', ()=>audio.pause());
+  muteBtn.addEventListener('click', ()=>audio.muted = !audio.muted);
+
+  // open video in overlay
+  videoThumb.addEventListener('click', ()=>{
+    const src = videoThumb.dataset.src || 'video1.mp4';
+    player.src = src;
+    overlay.style.display = 'flex';
+    player.play().catch(()=>{});
+  });
+  closeOverlay.addEventListener('click', ()=>{
+    player.pause();
+    player.src = '';
+    overlay.style.display = 'none';
+  });
+
+  // simple gallery open: open photos in new tab (mobile-friendly)
+  document.getElementById('openGallery').addEventListener('click', ()=>{
+    // open each image in new tab; user can long-press to save on iPhone
+    const photos = ['photo1.jpg','photo2.jpg'];
+    photos.forEach((p,i)=>setTimeout(()=>window.open(p,'_blank'),'50'+i));
+  });
+
+  // download the HTML (generate a blob of the current DOM's HTML)
+  downloadBtn.addEventListener('click', ()=>{
+    const htmlContent = '<!doctype html>\\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'feliz_cumple_princesa.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // small UX: if images are missing, show a soft placeholder
+  function checkImages(){
+    ['photo1','photo2'].forEach(id=>{
+      const el = document.getElementById(id);
+      const bg = el.style.backgroundImage;
+      if(!bg || bg.includes('url("")')){
+        el.style.display='flex';
+        el.style.alignItems='center';
+        el.style.justifyContent='center';
+        el.textContent = 'Agrega foto: ' + id + '.jpg';
+        el.style.color='rgba(255,255,255,0.9)';
+        el.style.fontSize='13px';
+        el.style.background='linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))';
+      }
+    });
+  }
+  checkImages();
+
+  // Improve mobile tap targets for iPhone
+  (function addTouchOptimization(){
+    document.querySelectorAll('.btn').forEach(b=>{
+      b.style.touchAction='manipulation';
+    });
+  })();
+
+</script>
+</body>
+</html>
